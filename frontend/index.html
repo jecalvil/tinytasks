@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>TinyTasks — Security Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <h1>TinyTasks</h1>
+  <nav>
+    <button data-page="home">Home</button>
+    <button data-page="tasks">Tasks</button>
+    <button data-page="security">Security Dashboard</button>
+  </nav>
+</header>
+<main>
+  <div id="home" class="page active">
+    <h2>Health</h2>
+    <div class="card"><pre id="healthOut">Loading...</pre></div>
+  </div>
+  <div id="tasks" class="page">
+    <h2>Tasks</h2>
+    <form id="taskForm">
+      <input id="titleInput" placeholder="New task title" required/>
+      <button type="submit">Add</button>
+    </form>
+    <div class="card" style="margin-top:12px"><pre id="tasksOut">Loading...</pre></div>
+  </div>
+  <div id="security" class="page">
+    <h2>Security Dashboard</h2>
+    <ul class="checklist">
+      <li id="sec-health">Health endpoint: <span>checking...</span></li>
+      <li id="sec-nonroot">Non-root user: <span>checking...</span></li>
+      <li id="sec-rofs">Read-only filesystem: <span>checking...</span></li>
+      <li id="sec-nnp">No-new-privileges: <span>checking...</span></li>
+    </ul>
+    <h3>Raw API Response</h3>
+    <div class="card"><pre id="secRaw">Loading...</pre></div>
+  </div>
+</main>
+<footer>TinyTasks Lab</footer>
+<script src="app.js"></script>
+</body>
+</html>
